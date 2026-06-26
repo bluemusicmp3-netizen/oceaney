@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Ocean Website 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+background: linear-gradient(180deg,#001a33,#003366,#001f3f);
+color:white;
+overflow:hidden;
+}
+
+/* wave background */
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:url("https://i.imgur.com/3ZQ3ZQk.png");
+opacity:0.15;
+animation:wave 20s linear infinite;
+}
+
+@keyframes wave{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+/* flowers */
+.flower{
+position:fixed;
+top:-10px;
+font-size:18px;
+animation:fall linear infinite;
+}
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+/* pages */
+.page{
+display:none;
+height:100vh;
+padding:40px;
+text-align:center;
+}
+.active{display:block;}
+
+/* shell */
+.shell{
+font-size:120px;
+cursor:pointer;
+animation:float 2s infinite ease-in-out;
+}
+@keyframes float{
+50%{transform:translateY(-10px);}
+}
+
+/* letter */
+.letter{
+background:#f5efe6;
+color:#222;
+padding:25px;
+max-width:750px;
+margin:auto;
+border-radius:12px;
+font-family:"Playfair Display";
+line-height:1.6;
+}
+
+/* gift */
+.gift{
+font-size:100px;
+cursor:pointer;
+}
+
+/* cards */
+.card{
+display:inline-block;
+width:150px;
+margin:10px;
+padding:15px;
+background:rgba(255,255,255,0.1);
+border-radius:12px;
+cursor:pointer;
+}
+
+/* apology */
+.apology{
+display:none;
+background:rgba(255,255,255,0.15);
+padding:20px;
+border-radius:12px;
+}
+
+/* cake */
+.cake{
+font-size:100px;
+}
+
+button{
+margin-top:15px;
+padding:10px 18px;
+border:none;
+border-radius:10px;
+background:#00aaff;
+color:white;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h1>Tap the Shell 🐚</h1>
+<div class="shell" onclick="openShell()">🐚</div>
+<h2 id="wish"></h2>
+<button onclick="next(2)">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<div class="letter" id="letter"></div>
+<button onclick="next(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<h2>Tap Gift 🎁</h2>
+<div class="gift" onclick="gift()">🎁</div>
+<p id="song"></p>
+<button onclick="next(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<h2>Wish Cards 🎴</h2>
+
+<div class="card" onclick="wish(1)">🏏</div>
+<div class="card" onclick="wish(2)">🏍</div>
+<div class="card" onclick="wish(3)">🐶</div>
+<div class="card" onclick="wish(4)">✨</div>
+
+<p id="wishtext"></p>
+<button onclick="next(5)">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+<h2>Apology 💌</h2>
+<button onclick="showApology()">Open Letter</button>
+
+<div class="apology" id="apology"></div>
+<button onclick="next(6)">Next</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+<h2>🎂 Cake With Love</h2>
+<div class="cake">🎂🕯</div>
+<button onclick="blow()">Blow Candle</button>
+<p id="msg"></p>
+</div>
+
+<script>
+
+/* floating flowers */
+setInterval(()=>{
+let f=document.createElement("div");
+f.className="flower";
+f.innerHTML="🌸";
+f.style.left=Math.random()*100+"vw";
+f.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),8000);
+},300);
+
+/* PAGE NAV */
+function next(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("p"+n).classList.add("active");
+if(n===2) typeLetter();
+}
+
+/* PAGE 1 */
+function openShell(){
+document.getElementById("wish").innerText="🎉 Happiest Birthday Mahh 💙";
+}
+
+/* LETTER (NO CHANGES MADE) */
+function typeLetter(){
+let text=`I don’t really know how to put everything into perfect words but I just wanted to share something.
+
+I m really grateful that life brought me to APSA and that I got to know you. You have been a part of some of my best school memories  and I will always value that.
+
+There were times I could not express things properly but the bond we share is something really rare and genuine. Even now I m really happy we have each other's support. Maybe we see this as friendship….. and sometimes we might even argue whether its love or not. But for me its something more than just a label. Its care,affection and a kind of connection that feels pure and genuine…. something calm, respectful and beyond expectations.You will always be that kutty yusuf to me smiling so innocently no matter how much you grow. Maybe with time everything can change but the care and respect I have for you will always remain.
+
+I m not sure how our friendship will go from here but I just want you to know… whenever you feel heavy or need someone to talk to you can always come to me. I will be there. Even after so many fights I still value what we share… because somehow we always come back and choose to understand each other again.I act like I m tired of you but if you actually stop talking I will be the first one to come back. And if I ever do something that hurts you please don’t hesitate to tell me or even fight with me… you have that right. Don’t get too proud I value you this much only because I like you a little (Note:very little)
+
+No matter where life takes us, you will always be someone special to me. Stay happy, keep chasing your dreams and have a beautiful year ahead.
+Happy Birthday Mahh💙Stay shine✨️`;
+
+let i=0;
+let el=document.getElementById("letter");
+el.innerHTML="";
+let t=setInterval(()=>{
+el.innerHTML+=text[i];
+i++;
+if(i>=text.length) clearInterval(t);
+},10);
+}
+
+/* GIFT */
+function gift(){
+window.open("https://open.spotify.com/track/5cfKBuE5XKtlaNOVjQwA9H");
+document.getElementById("song").innerText="Playing your song 💙";
+}
+
+/* WISH CARDS */
+function wish(n){
+let w=[
+"",
+"Perfect coffee, slow mornings, and exactly the peace you deserve",
+"Love that is consistent, warm, and completely certain of you",
+"A year so good it makes every year before feel like the warm-up",
+"May every single day bring you something that makes your soul light up"
+];
+document.getElementById("wishtext").innerText=w[n];
+}
+
+/* APOLOGY */
+function showApology(){
+let text="I m really sorry about the gift. It wasn’t about the money I just wanted to do something special for you…especially since it was my first gift. It didn’t go as planned I didn’t mean for it to turn into a fight. Next time… I’ll make it way more than you expect. Anyway just know this next time the gift is going to be way more than you expect and this time nothings going to go wrong…I ll make sure of it.";
+let box=document.getElementById("apology");
+box.style.display="block";
+box.innerText=text;
+}
+
+/* CAKE */
+function blow(){
+document.getElementById("msg").innerText="✨ Enjoy your day 💙";
+}
+
+</script>
+
+</body>
+</html>
